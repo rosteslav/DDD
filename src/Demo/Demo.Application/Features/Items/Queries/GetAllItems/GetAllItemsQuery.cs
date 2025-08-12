@@ -1,5 +1,5 @@
-﻿using Demo.Domain.Enities;
-using MediatR;
+﻿using Demo.Application.Mediator;
+using Demo.Domain.Enities;
 
 namespace Demo.Application.Features.Items.Queries.GetAllItems;
 

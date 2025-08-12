@@ -1,4 +1,5 @@
 using Demo.Application;
+using Demo.Application.Mediator;
 using Demo.Infrastucture;
 
 var builder = WebApplication.CreateBuilder(args);
