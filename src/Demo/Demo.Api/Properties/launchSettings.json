@@ -16,8 +16,7 @@
       "launchUrl": "swagger",
       "applicationUrl": "http://localhost:5222",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Dev",
-        "ConnectionStrings__PostgresConnectionString": "Host=;Port=5432;Database=remote;Username={username};Password={password};ApplicationName=Demo;"
+        "ASPNETCORE_ENVIRONMENT": "Dev"
       }
     },
     "DemoProject-Test": {

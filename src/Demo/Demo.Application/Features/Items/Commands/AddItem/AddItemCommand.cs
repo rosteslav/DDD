@@ -1,9 +1,5 @@
 ﻿using MediatR;
 
-namespace Demo.Application.Features.Items.Commands.AddItem
-{
-    public class AddItemCommand : IRequest
-    {
-        public string Name { get; set; }
-    }
-}
+namespace Demo.Application.Features.Items.Commands.AddItem;
+
+public sealed record AddItemCommand(string Name) : IRequest;

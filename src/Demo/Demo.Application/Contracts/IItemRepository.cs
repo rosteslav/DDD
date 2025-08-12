@@ -1,11 +1,10 @@
 ﻿using Demo.Domain.Enities;
 
-namespace Demo.Application.Contracts
+namespace Demo.Application.Contracts;
+
+public interface IItemRepository
 {
-    public interface IItemRepository
-    {
-        Task<IEnumerable<Item>> Get();
-        Task Add(Item item);
-        Task Delete(int id);
-    }
+    Task<IEnumerable<Item>> Get();
+    Task Add(Item item);
+    Task Delete(int id);
 }

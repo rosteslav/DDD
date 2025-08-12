@@ -1,7 +1,3 @@
-﻿namespace Demo.Infrastucture.Persistence.Configuration
-{
-    public class ConnectionsConfig
-    {
-        public string PostgresConnectionString { get; set; }
-    }
-}
+﻿namespace Demo.Infrastucture.Persistence.Configuration;
+
+public sealed record ConnectionsConfig(string DataConnectionString);

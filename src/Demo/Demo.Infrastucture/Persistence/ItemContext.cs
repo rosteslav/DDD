@@ -1,38 +1,28 @@
 ﻿using Demo.Domain.Enities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Demo.Infrastucture.Persistence
+namespace Demo.Infrastucture.Persistence;
+
+public partial class ItemContext(DbContextOptions<ItemContext> options) : DbContext(options)
 {
-    public partial class ItemContext : DbContext
+    public virtual DbSet<Item> Items { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        public ItemContext()
+        modelBuilder.Entity<Item>(entity =>
         {
-        }
+            entity.ToTable("Items", "dbo");
 
-        public ItemContext(DbContextOptions<ItemContext> options)
-            : base(options)
-        {
-        }
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Id)
+                .HasColumnName("id");
 
-        public virtual DbSet<Item> Items { get; set; }
+            entity.Property(e => e.Name)
+                .HasColumnName("name")
+                .HasColumnType("nvarchar")
+                .HasMaxLength(255);
+        });
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<Item>(entity =>
-            {
-                entity.ToTable("Items", "public");
-
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.Id)
-                    .HasColumnName("id");
-
-                entity.Property(e => e.Name)
-                    .HasColumnName("name")
-                    .HasColumnType("character varying")
-                    .HasMaxLength(255);
-            });
-
-            base.OnModelCreating(modelBuilder);
-        }
+        base.OnModelCreating(modelBuilder);
     }
 }

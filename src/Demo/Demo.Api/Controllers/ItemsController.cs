@@ -36,7 +36,7 @@ namespace BuildingMarket.Api.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<IActionResult> Delete([FromQuery] int id)
         {
-            var command = new DeleteItemCommand { Id = id };
+            var command = new DeleteItemCommand(id);
             await _mediator.Send(command);
             _logger.LogInformation($"Delete Itme with id: {id}");
             return NoContent();
